@@ -6,6 +6,15 @@ The complete playable web source is mirrored in `www-source.tar.gz`; the GitHub 
 
 A mobile-first, slightly eerie shop-management game about running a strange little shop after midnight. Serve the regulars, keep your shelves stocked, reinvest your earnings, and see how long the shop stays open.
 
+## Links
+
+- GitHub repository: https://github.com/kblox2851-star/Vandism-Game
+- Playable web version: https://kblox2851-star.github.io/Vandism-Game/
+- v1.1.0 test release: https://github.com/kblox2851-star/Vandism-Game/releases/tag/v1.1.0
+- Android APK ZIP: https://github.com/kblox2851-star/Vandism-Game/releases/download/v1.1.0/Vandism-After-Hours-APK.zip
+
+The APK ZIP contains the Android debug APK. Extract the ZIP, then install the APK on an Android device. This is a test/debug build, not a signed production release.
+
 ## Play locally
 
 Open `www/index.html` in a modern browser, or run a static server from the project root:
