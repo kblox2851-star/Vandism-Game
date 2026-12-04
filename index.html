@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+  <meta name="theme-color" content="#0b1015" />
+  <meta name="description" content="Vandism: After Hours — run a strange little shop after midnight." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <title>VANDISM: AFTER HOURS</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <main id="app">
+    <section id="title-screen" class="screen title-screen">
+      <div class="topline"><span class="tiny-mark">V/</span><span>INDEPENDENT NIGHT OPERATIONS</span><span class="status-dot">LIVE</span></div>
+      <div class="hero">
+        <div class="moon"></div>
+        <div class="sign"><span class="sign-small">OPEN PAST REASON</span><h1>VANDISM<br><em>AFTER HOURS</em></h1><div class="sign-line"></div><span class="sign-bottom">THE SHOP IS NEVER REALLY EMPTY</span></div>
+        <div class="shop-silhouette"><div class="roof"></div><div class="awning"></div><div class="window w1"></div><div class="window w2"></div><div class="door"></div><div class="neon">OPEN</div></div>
+      </div>
+      <div class="title-copy"><p class="eyebrow">A SMALL SHOP. A VERY LONG NIGHT.</p><p>Serve the strange. Keep the shelves stocked.<br>Try not to ask what the soup is made of.</p></div>
+      <button id="start-btn" class="primary-btn">START YOUR SHIFT <span>↗</span></button>
+      <div class="title-foot"><span>VERSION 1.1 // BUILD 002</span><span>MADE AFTER MIDNIGHT</span></div>
+    </section>
+
+    <section id="game-screen" class="screen game-screen hidden">
+      <header class="hud">
+        <div class="brand-mini"><b>V/</b><span>AFTER HOURS</span></div>
+        <div class="hud-stats"><div><small>SHIFT</small><strong id="day-label">01</strong></div><div><small>CASH</small><strong id="cash-label">$35</strong></div><div><small>RATING</small><strong id="rating-label">★ 3.0</strong></div></div>
+        <button id="settings-btn" class="icon-btn" aria-label="Settings">⚙</button>
+      </header>
+      <div class="scene-head"><div><span class="eyebrow" id="time-label">12:00 AM · NIGHT SHIFT</span><h2 id="scene-title">THE COUNTER IS OPEN</h2></div><div class="weather"><span class="rain-icon">☂</span><span>RAINING<br><b>OUTSIDE</b></span></div></div>
+      <div class="event-strip"><span class="event-pulse">✦</span><div><b id="event-name">JUST ANOTHER NIGHT</b><small id="event-note">Same rain. Same shop. Probably.</small></div><span id="streak-label" class="streak-chip">STREAK ×0</span></div>
+      <div class="shop-floor">
+        <div class="back-wall"><div class="wall-clock"><span id="clock-time">12:00</span></div><div class="shelf shelf-one"><i>▰</i><i>▰</i><i>▰</i></div><div class="shelf shelf-two"><i>▰</i><i>▰</i><i>▰</i></div><div class="poster">TODAY'S<br><b> SPECIAL</b><small>??? SOUP</small></div></div>
+        <div class="counter"><div class="counter-top"></div><div class="pot"><div class="pot-glow"></div><span>✦</span></div><div class="register"><div class="register-screen">$<span id="register-cash">35</span></div><div class="register-light"></div></div><div class="counter-front"><span>VANDISM'S</span><b>GOOD STUFF</b></div></div>
+        <div id="customer-slot" class="customer-slot"><div class="customer-card"><div class="customer-avatar" id="customer-avatar">◉</div><div class="customer-info"><span class="customer-name" id="customer-name">FIRST CUSTOMER</span><span class="customer-order" id="customer-order">One mystery soup, please.</span><span class="customer-mood" id="customer-mood"> patiently waiting</span></div><div class="patience"><div id="patience-bar"></div></div></div></div>
+        <div class="floor-line"></div>
+      </div>
+      <div class="order-panel">
+        <div class="panel-heading"><span>YOUR COUNTER</span><span id="served-label">CUSTOMERS 0 / 8</span></div>
+        <div class="order-actions" id="order-actions"><button class="item-btn" data-item="soup"><span class="item-icon">♨</span><span><b>MYSTERY SOUP</b><small>Warm · $8</small></span><kbd>1</kbd></button><button class="item-btn" data-item="snack"><span class="item-icon">▣</span><span><b>NIGHT SNACK</b><small>Crunchy · $5</small></span><kbd>2</kbd></button><button class="item-btn" data-item="tea"><span class="item-icon">♨</span><span><b>BLACK TEA</b><small>Steady · $4</small></span><kbd>3</kbd></button></div>
+        <div class="bottom-actions"><button id="restock-btn" class="secondary-btn">RESTOCK <span id="stock-label">STOCK 6</span></button><button id="upgrade-btn" class="secondary-btn">UPGRADES <span>↗</span></button><button id="end-shift-btn" class="end-btn">END SHIFT</button></div>
+        <div id="toast" class="toast" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="result-screen" class="screen result-screen hidden">
+      <div class="result-top"><span class="tiny-mark">V/</span><span>SHIFT REPORT</span></div><div class="report-card"><p class="eyebrow">THE SUN IS THINKING ABOUT IT</p><h2 id="result-title">SHIFT COMPLETE</h2><div class="report-total"><small>TONIGHT'S EARNINGS</small><strong id="earned-label">$0</strong></div><div class="report-grid"><div><small>CUSTOMERS HANDLED</small><b id="result-served">0</b></div><div><small>HAPPY CUSTOMERS</small><b id="result-happy">0</b></div><div><small>SHOP RATING</small><b id="result-rating">★ 3.0</b></div><div><small>NEXT SHIFT BONUS</small><b id="result-bonus">+$5</b></div><div><small>TIPS EARNED</small><b id="result-tips">$0</b></div><div><small>BEST STREAK</small><b id="result-streak">×0</b></div></div><p id="result-note" class="result-note">Not bad. The soup didn't move on its own this time.</p></div><button id="next-shift-btn" class="primary-btn">OPEN THE SHOP AGAIN <span>↗</span></button><button id="reset-btn" class="text-btn">RESET SAVE DATA</button>
+    </section>
+  </main>
+
+  <div id="modal-backdrop" class="modal-backdrop hidden"><div class="modal"><button id="modal-close" class="modal-close">×</button><div id="modal-content"></div></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
