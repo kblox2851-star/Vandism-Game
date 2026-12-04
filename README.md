@@ -2,6 +2,8 @@
 
 **Build 002 · v1.1.0**
 
+The complete playable web source is also mirrored in `www-source.tar.gz`; both GitHub build workflows unpack it before building. The working project folder contains the same files in `www/`.
+
 A mobile-first, slightly eerie shop-management game about running a strange little shop after midnight. Serve the regulars, keep your shelves stocked, reinvest your earnings, and see how long the shop stays open.
 
 ## Play locally

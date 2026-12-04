@@ -6,6 +6,7 @@ on:
     paths:
       - 'www/**'
       - '.github/workflows/pages.yml'
+      - 'www-source.tar.gz'
 permissions:
   contents: read
   pages: write
@@ -21,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Restore web game source
+        run: tar -xzf www-source.tar.gz -C .
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

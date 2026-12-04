@@ -12,6 +12,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Restore web game source
+        run: tar -xzf www-source.tar.gz -C .
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
